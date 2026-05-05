@@ -1,45 +1,14 @@
 <script>
-  let products = [
-    {
-      id: 1,
-      name: "XL Gourmet Cookies",
-      price: "$4.50",
-      image: "https://153287555.cdn6.editmysite.com/uploads/1/5/3/2/153287555/B7Z232WQ5NWZ6XSB2RXWA25G.jpeg",
-      desc: "Our signature oversized cookies, baked fresh daily with premium ingredients."
-    },
-    {
-      id: 2,
-      name: "Decadent Cake Jars",
-      price: "$8.00",
-      image: "https://153287555.cdn6.editmysite.com/uploads/1/5/3/2/153287555/IZTQJDZ25LC6BJJ3JYEXASPW.jpeg",
-      desc: "Layers of moist cake and rich frosting in a convenient, giftable jar."
-    },
-    {
-      id: 3,
-      name: "Mini Pancake Bar",
-      price: "$12.00",
-      image: "https://153287555.cdn6.editmysite.com/uploads/1/5/3/2/153287555/M5P2FXOWCCTAGD7XASZYO5AW.jpeg",
-      desc: "Fluffy bite-sized pancakes with your choice of gourmet toppings."
-    },
-    {
-      id: 4,
-      name: "Artisanal Cookie Jars",
-      price: "$15.00",
-      image: "https://153287555.cdn6.editmysite.com/uploads/1/5/3/2/153287555/2HFYZKQGYSSYWYDY3PMEE2DA.jpeg",
-      desc: "A dozen of our mini signature cookies packed in a beautiful reusable jar."
-    }
-  ];
-
-  let categories = [
-    { name: "Cookies", count: 12, icon: "🍪" },
-    { name: "Cake Jars", count: 8, icon: "🧁" },
-    { name: "Pancakes", count: 5, icon: "🥞" },
-    { name: "Breads", count: 6, icon: "🍞" }
-  ];
+  import { products, categories } from '$lib/products';
+  import ProductCard from '$lib/components/ProductCard.svelte';
+  import Testimonials from '$lib/components/Testimonials.svelte';
+  import { fade, fly } from 'svelte/transition';
+  
+  let featuredProducts = products.slice(0, 4);
 </script>
 
 <svelte:head>
-  <title>Sweet Dreams & More | Homemade Happiness</title>
+  <title>Sweet Dreams & More | El Paso's Finest Homemade Treats</title>
   <meta name="description" content="Artisanal homemade treats in El Paso. XL Cookies, Cake Jars, Mini Pancakes and more." />
 </svelte:head>
 
@@ -48,13 +17,13 @@
   <div class="hero-bg">
     <img src="https://5d84e4dcb90244e30a8a.cdn6.editmysite.com/uploads/b/5d84e4dcb90244e30a8a7f4f537167025933e72938b166cf5dce953872584729/2026-03-10_22-19-41_1773202805.jpg" alt="Sweet Treats" />
   </div>
-  <div class="container hero-content">
-    <span class="eyebrow">Handcrafted with Love</span>
-    <h1>Where <em>Homemade</em><br/>Meets Happiness</h1>
-    <p>Indulge in our collection of artisanal treats, baked fresh in El Paso using family recipes and the finest ingredients.</p>
-    <div class="hero-actions">
-      <button class="premium-button">Explore Shop</button>
-      <button class="btn-outline">Our Story</button>
+  <div class="container hero-content" in:fade={{ delay: 200, duration: 1000 }}>
+    <span class="eyebrow" in:fly={{ y: 20, duration: 800 }}>Handcrafted with Love</span>
+    <h1 in:fly={{ y: 30, delay: 200, duration: 800 }}>Where <em>Homemade</em><br/>Meets Happiness</h1>
+    <p in:fly={{ y: 40, delay: 400, duration: 800 }}>Indulge in our collection of artisanal treats, baked fresh in El Paso using family recipes and the finest ingredients.</p>
+    <div class="hero-actions" in:fly={{ y: 50, delay: 600, duration: 800 }}>
+      <a href="/shop" class="premium-button">Explore Shop</a>
+      <a href="#about" class="btn-outline">Our Story</a>
     </div>
   </div>
 </section>
@@ -63,19 +32,19 @@
 <section class="features">
   <div class="container features-grid">
     <div class="feature-card">
-      <div class="icon">✨</div>
+      <div class="icon-circle">✨</div>
       <h3>Fresh Daily</h3>
-      <p>Everything is baked fresh every single morning.</p>
+      <p>Everything is baked fresh every single morning to ensure the best taste.</p>
     </div>
     <div class="feature-card">
-      <div class="icon">💝</div>
+      <div class="icon-circle">💝</div>
       <h3>Family Recipes</h3>
-      <p>Passed down through generations of bakers.</p>
+      <p>Passed down through generations, each treat tells a sweet story.</p>
     </div>
     <div class="feature-card">
-      <div class="icon">🚚</div>
+      <div class="icon-circle">🚚</div>
       <h3>Local Delivery</h3>
-      <p>Bringing sweetness directly to your doorstep.</p>
+      <p>Bringing sweetness directly to your doorstep across El Paso.</p>
     </div>
   </div>
 </section>
@@ -86,44 +55,39 @@
     <div class="section-header">
       <span class="eyebrow">Our Favorites</span>
       <h2>Featured Sweet Treats</h2>
+      <p>Hand-picked selections from our artisanal kitchen.</p>
     </div>
     
     <div class="products-grid">
-      {#each products as product}
-        <div class="product-card glass-card">
-          <div class="product-image">
-            <img src={product.image} alt={product.name} />
-            <button class="add-to-cart">+</button>
-          </div>
-          <div class="product-info">
-            <div class="product-meta">
-              <h3>{product.name}</h3>
-              <span class="price">{product.price}</span>
-            </div>
-            <p>{product.desc}</p>
-          </div>
-        </div>
+      {#each featuredProducts as product}
+        <ProductCard {product} />
       {/each}
+    </div>
+    
+    <div class="view-all">
+      <a href="/shop" class="btn-text">View Full Menu →</a>
     </div>
   </div>
 </section>
 
 <!-- CATEGORIES -->
-<section class="categories">
+<section class="categories-section">
   <div class="container">
     <div class="categories-grid">
-      {#each categories as cat}
-        <div class="category-item">
+      {#each categories.filter(c => c.name !== 'All') as cat}
+        <a href="/shop?cat={cat.name}" class="category-item">
           <div class="cat-icon">{cat.icon}</div>
           <div class="cat-info">
             <h4>{cat.name}</h4>
             <span>{cat.count} Items</span>
           </div>
-        </div>
+        </a>
       {/each}
     </div>
   </div>
 </section>
+
+<Testimonials />
 
 <!-- ABOUT SECTION -->
 <section id="about" class="about">
@@ -131,7 +95,10 @@
     <div class="about-image">
       <div class="image-stack">
         <img src="https://5d84e4dcb90244e30a8a.cdn6.editmysite.com/uploads/b/5d84e4dcb90244e30a8a7f4f537167025933e72938b166cf5dce953872584729/IMG_8441_1773202772.jpeg" alt="Baking Process" class="main-img" />
-        <div class="accent-box">Since 2024</div>
+        <div class="accent-box">
+          <span class="year">2024</span>
+          <span class="label">Since</span>
+        </div>
       </div>
     </div>
     <div class="about-content">
@@ -160,12 +127,13 @@
             <p>Mon - Wed: 5pm - 9pm<br/>Thu: 5pm - 11pm<br/>Fri - Sat: 8am - 12am<br/>Sun: 9am - 5pm</p>
           </div>
         </div>
-        <button class="premium-button">Get Directions</button>
+        <a href="https://maps.google.com" target="_blank" class="premium-button">Get Directions</a>
       </div>
       <div class="loc-map">
-        <!-- Map placeholder -->
         <div class="map-placeholder">
-          <span>Map of El Paso</span>
+          <div class="map-overlay">
+            <span class="serif">El Paso, TX</span>
+          </div>
         </div>
       </div>
     </div>
@@ -174,12 +142,13 @@
 
 <style>
   .hero {
-    height: 90vh;
+    height: 100vh;
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
     color: white;
+    margin-top: -120px; /* Adjusted for Announcement bar */
   }
   
   .hero-bg {
@@ -195,7 +164,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, rgba(58, 31, 31, 0.8) 0%, rgba(58, 31, 31, 0.3) 60%, transparent 100%);
+    background: linear-gradient(to right, rgba(58, 31, 31, 0.8) 0%, rgba(58, 31, 31, 0.4) 50%, transparent 100%);
   }
   
   .hero-bg img {
@@ -204,22 +173,46 @@
     object-fit: cover;
   }
   
+  .floating-elements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .particle {
+    position: absolute;
+    font-size: 2rem;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+  }
+  
+  .p1 { top: 20%; left: 10%; animation-delay: 0s; }
+  .p2 { top: 15%; right: 15%; animation-delay: 1s; font-size: 1.5rem; }
+  .p3 { bottom: 25%; left: 15%; animation-delay: 2s; }
+  .p4 { bottom: 20%; right: 10%; animation-delay: 1.5s; font-size: 1.2rem; }
+  
   .hero-content {
-    max-width: 700px;
+    max-width: 800px;
   }
   
   .eyebrow {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.3em;
     color: var(--blush);
     margin-bottom: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
   }
   
   h1 {
-    font-size: 5rem;
+    font-size: clamp(3rem, 8vw, 5.5rem);
     line-height: 1.1;
     margin-bottom: 2rem;
     font-weight: 300;
@@ -231,10 +224,11 @@
   }
   
   .hero-content p {
-    font-size: 1.2rem;
-    margin-bottom: 3rem;
+    font-size: 1.25rem;
+    margin-bottom: 3.5rem;
     opacity: 0.9;
-    max-width: 500px;
+    max-width: 550px;
+    line-height: 1.6;
   }
   
   .hero-actions {
@@ -244,138 +238,124 @@
   
   .btn-outline {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.5);
     color: white;
-    padding: 0.8rem 2rem;
+    padding: 0.8rem 2.5rem;
     border-radius: 100px;
+    font-weight: 600;
     cursor: pointer;
     transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
   .btn-outline:hover {
     background: white;
     color: var(--text);
+    border-color: white;
   }
   
   .features {
-    padding: 6rem 0;
-    margin-top: -4rem;
-    position: relative;
-    z-index: 10;
+    padding: 8rem 0;
+    background: var(--white);
   }
   
   .features-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 3rem;
   }
   
   .feature-card {
-    background: white;
-    padding: 3rem 2rem;
-    border-radius: 24px;
+    background: var(--cream);
+    padding: 4rem 2.5rem;
+    border-radius: 32px;
     text-align: center;
-    box-shadow: var(--shadow-premium);
     transition: var(--transition-smooth);
+    border: 1px solid rgba(201, 107, 107, 0.1);
   }
   
   .feature-card:hover {
     transform: translateY(-10px);
+    background: white;
+    box-shadow: var(--shadow-premium);
   }
   
-  .feature-card .icon {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  .feature-card h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+  .icon-circle {
+    width: 70px;
+    height: 70px;
+    background: var(--blush-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 2rem;
     color: var(--rose-dark);
   }
   
+  .feature-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+    color: var(--rose-dark);
+  }
+  
+  .feature-card p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
   .products {
-    padding: 8rem 0;
-    background: var(--white);
+    padding: 10rem 0;
+    background: #fff;
   }
   
   .section-header {
     text-align: center;
-    margin-bottom: 5rem;
+    margin-bottom: 6rem;
   }
   
   .section-header h2 {
     font-size: 3.5rem;
     color: var(--rose-dark);
+    margin: 1rem 0;
+  }
+  
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
   }
   
   .products-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
   }
   
-  .product-card {
-    display: flex;
-    overflow: hidden;
-    height: 280px;
+  .view-all {
+    text-align: center;
+    margin-top: 5rem;
   }
   
-  .product-image {
-    width: 45%;
-    position: relative;
-  }
-  
-  .product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  
-  .add-to-cart {
-    position: absolute;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    width: 40px;
-    height: 40px;
-    background: var(--rose-dark);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-  }
-  
-  .product-info {
-    width: 55%;
-    padding: 2.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  
-  .product-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 1rem;
-  }
-  
-  .product-meta h3 {
-    font-size: 1.8rem;
+  .btn-text {
+    font-size: 1.1rem;
+    font-weight: 700;
     color: var(--rose-dark);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    display: inline-block;
   }
   
-  .price {
-    font-weight: bold;
+  .btn-text:hover {
+    transform: translateX(10px);
     color: var(--rose);
-    font-size: 1.2rem;
   }
   
-  .categories {
+  .categories-section {
     background: var(--rose-dark);
-    padding: 4rem 0;
+    padding: 5rem 0;
     color: white;
   }
   
@@ -389,151 +369,187 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    cursor: pointer;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
     transition: var(--transition-smooth);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
   
   .category-item:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
   }
   
   .cat-icon {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
   
   .cat-info h4 {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
+    margin-bottom: 0.2rem;
   }
   
   .cat-info span {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     opacity: 0.7;
+    font-family: var(--font-sans);
   }
   
   .about {
-    padding: 10rem 0;
+    padding: 12rem 0;
+    background: var(--cream);
   }
   
   .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6rem;
+    gap: 8rem;
     align-items: center;
   }
   
   .image-stack {
     position: relative;
-    padding-right: 3rem;
-    padding-bottom: 3rem;
   }
   
   .main-img {
     width: 100%;
-    border-radius: 30px;
+    border-radius: 40px;
     box-shadow: var(--shadow-premium);
   }
   
   .accent-box {
     position: absolute;
-    bottom: 0;
-    right: 0;
-    background: var(--rose);
+    bottom: -30px;
+    right: -30px;
+    background: var(--rose-dark);
     color: white;
-    padding: 3rem;
-    border-radius: 24px;
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    text-align: center;
-    box-shadow: var(--shadow-premium);
+    padding: 2.5rem 3.5rem;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 20px 40px rgba(154, 61, 61, 0.3);
+  }
+  
+  .accent-box .year {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .accent-box .label {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    opacity: 0.8;
   }
   
   .about-content h2 {
     font-size: 3.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     color: var(--rose-dark);
   }
   
   .about-content p {
     margin-bottom: 2rem;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     color: var(--text-muted);
+    line-height: 1.7;
   }
   
   .location {
-    padding: 6rem 0;
+    padding: 8rem 0;
   }
   
   .loc-card {
     display: flex;
     overflow: hidden;
-    min-height: 500px;
+    min-height: 600px;
   }
   
   .loc-content {
     width: 50%;
-    padding: 5rem;
+    padding: 6rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
   
   .loc-content h3 {
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
+    font-size: 3rem;
+    margin-bottom: 4rem;
     color: var(--rose-dark);
   }
   
   .info-row {
     display: flex;
-    gap: 4rem;
-    margin-bottom: 4rem;
+    gap: 5rem;
+    margin-bottom: 5rem;
   }
   
   .info-item h4 {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     color: var(--rose);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    font-weight: 700;
   }
   
   .info-item p {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1.8;
   }
   
   .loc-map {
     width: 50%;
-    background: #eee;
+    background: #f0f0f0;
     position: relative;
   }
   
   .map-placeholder {
     position: absolute;
     inset: 0;
+    background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000');
+    background-size: cover;
+    background-position: center;
+  }
+  
+  .map-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(58, 31, 31, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://5d84e4dcb90244e30a8a.cdn6.editmysite.com/uploads/b/d0890a10-4fc3-11f0-93c9-d16b9ebd4cfd/0C82DFD9-BA0D-45B9-8CEC-F5499D8DA10B.png');
-    background-size: cover;
-    color: white;
-    font-family: var(--font-serif);
+  }
+  
+  .map-overlay span {
+    background: white;
+    padding: 1.5rem 3rem;
+    border-radius: 100px;
     font-size: 2rem;
+    color: var(--rose-dark);
+    box-shadow: var(--shadow-premium);
+  }
+  
+  @media (max-width: 1200px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
   }
   
   @media (max-width: 1024px) {
-    h1 { font-size: 3.5rem; }
-    .about-grid { grid-template-columns: 1fr; }
-    .products-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 4rem; }
     .loc-card { flex-direction: column; }
     .loc-content, .loc-map { width: 100%; }
+    .info-row { gap: 3rem; }
   }
   
   @media (max-width: 768px) {
     .features-grid { grid-template-columns: 1fr; }
     .categories-grid { grid-template-columns: repeat(2, 1fr); }
-    .product-card { flex-direction: column; height: auto; }
-    .product-image, .product-info { width: 100%; }
+    .products-grid { grid-template-columns: 1fr; }
+    .hero { height: auto; padding: 12rem 0 6rem; }
   }
 </style>

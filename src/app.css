@@ -1,26 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --blush:       #f2c4c4;
-  --blush-light: #fceaea;
-  --blush-deep:  #e8a0a0;
-  --rose:        #c96b6b;
-  --rose-dark:   #9a3d3d;
-  --cream:       #fdf6f0;
-  --brown:       #5c3326;
-  --brown-light: #8c5745;
-  --text:        #3a1f1f;
-  --text-muted:  #7a5555;
+  /* Premium HSL Color Palette */
+  --blush-h: 0;
+  --blush-s: 56%;
+  --blush-l: 86%;
+  
+  --blush:       hsl(var(--blush-h), var(--blush-s), var(--blush-l));
+  --blush-light: hsl(var(--blush-h), var(--blush-s), 95%);
+  --blush-deep:  hsl(var(--blush-h), var(--blush-s), 77%);
+  
+  --rose-h: 0;
+  --rose-s: 48%;
+  --rose-l: 61%;
+  
+  --rose:        hsl(var(--rose-h), var(--rose-s), var(--rose-l));
+  --rose-dark:   hsl(var(--rose-h), var(--rose-s), 42%);
+  
+  --cream:       #fdfaf7;
+  --brown:       #3a1f1f;
+  --text:        #2a1818;
+  --text-muted:  #6b4f4f;
   --white:       #ffffff;
-  --border:      rgba(201,107,107,0.18);
+  --border:      rgba(58, 31, 31, 0.08);
   
   --font-serif: 'Cormorant Garamond', serif;
-  --font-sans: 'DM Sans', sans-serif;
+  --font-sans: 'Outfit', sans-serif;
   
-  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  --shadow-premium: 0 20px 40px rgba(58, 31, 31, 0.08);
-  --glass: rgba(255, 255, 255, 0.7);
-  --glass-blur: blur(12px);
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-premium: 0 20px 50px rgba(58, 31, 31, 0.06);
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-blur: blur(16px);
 }
 
 * {
@@ -43,6 +53,7 @@ body {
 
 h1, h2, h3, h4, .serif {
   font-family: var(--font-serif);
+  font-weight: 600;
 }
 
 a {
@@ -56,39 +67,101 @@ ul {
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.premium-gradient {
-  background: linear-gradient(135deg, #fceaea 0%, #f7d0d0 50%, #f2c4c4 100%);
+  padding: 0 2.5rem;
 }
 
 .premium-button {
   background: var(--rose-dark);
   color: white;
-  padding: 0.8rem 2rem;
+  padding: 1rem 2.5rem;
   border: none;
   border-radius: 100px;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   cursor: pointer;
   transition: var(--transition-smooth);
-  box-shadow: 0 10px 20px rgba(154, 61, 61, 0.2);
+  box-shadow: 0 10px 30px rgba(154, 61, 61, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .premium-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 30px rgba(154, 61, 61, 0.3);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(154, 61, 61, 0.3);
   background: var(--rose);
+}
+
+.premium-button:active {
+  transform: translateY(-1px);
 }
 
 .glass-card {
   background: var(--glass);
   backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 32px;
   box-shadow: var(--shadow-premium);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--blush-deep);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose);
+}
+
+/* Global Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Typography Enhancements */
+.eyebrow {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--rose);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+em {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+::selection {
+  background: var(--blush-deep);
+  color: var(--text);
+}
+
+input, button, a {
+  -webkit-tap-highlight-color: transparent;
 }
